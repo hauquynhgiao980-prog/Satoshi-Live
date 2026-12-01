@@ -1,4 +1,4 @@
-# Satoshi Live 0.1.0
+# Satoshi Live 0.1.1
 
 Модуль Мастерской Сатоши для Foundry VTT 13.
 

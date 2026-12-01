@@ -2,7 +2,8 @@ const encoder = new TextEncoder();
 
 /** The module's file channel is wholly contained in Data/satoshi-live. */
 export class FoundryFileIO {
-  constructor({ picker, route, fetchImpl = globalThis.fetch, root = 'satoshi-live' }) {
+  constructor({ picker, route, fetchImpl = globalThis.fetch.bind(globalThis), root = 'satoshi-live' }) {
+    // Browser fetch requires its Window receiver when stored on another object.
     Object.assign(this, { picker, route, fetchImpl, root });
     this.directories = new Set();
   }

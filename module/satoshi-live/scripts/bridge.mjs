@@ -3,7 +3,7 @@ import { collectState } from './state.mjs';
 
 // Stay below the installed MCP read_text cap (120,000 characters), even as one JSON line.
 export const MAX_RESPONSE_BYTES = 96 * 1024;
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 const encoder = new TextEncoder();
 const blockedDocuments = new Set(['User', 'Setting']);
 

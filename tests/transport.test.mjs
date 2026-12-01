@@ -14,6 +14,20 @@ function fixture() {
   return { io, dirs, calls };
 }
 
+test('default fetch retains the browser global receiver', async t => {
+  let calls = 0;
+  t.mock.method(globalThis, 'fetch', async function (url, options) {
+    if (this !== globalThis) throw new TypeError('Illegal invocation: fetch receiver');
+    assert.match(url, /^\/prefix\/satoshi-live\/request.json\?/);
+    assert.equal(options.credentials, 'same-origin');
+    calls++;
+    return new Response('{"ok":true}');
+  });
+  const io = new FoundryFileIO({ picker: {}, route: path => `/prefix/${path}` });
+  assert.equal(await io.readText('request.json'), '{"ok":true}');
+  assert.equal(calls, 1);
+});
+
 test('directories and uploads remain inside the Satoshi namespace', async () => {
   const f = fixture(); await f.io.prepare(); await f.io.writeJSON('responses/job-1.json', { ok: true });
   assert.deepEqual([...f.dirs], ['satoshi-live','satoshi-live/responses','satoshi-live/actions']);
