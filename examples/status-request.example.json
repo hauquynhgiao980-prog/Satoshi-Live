@@ -1,0 +1,10 @@
+{
+  "protocol": "satoshi-live/1",
+  "id": "example-status-not-ready",
+  "worldId": "REPLACE_WITH_STATUS_WORLD_ID",
+  "sessionId": "REPLACE_WITH_STATUS_SESSION_ID",
+  "createdAt": 0,
+  "expiresAt": 0,
+  "op": "status",
+  "args": {}
+}

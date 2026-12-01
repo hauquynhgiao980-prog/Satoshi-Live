@@ -1,0 +1,31 @@
+.satoshi-live-panel .window-content { padding: 0; overflow: auto; }
+.sl-panel { --sl-ink: #e8eee8; --sl-muted: #a4b8ac; --sl-accent: #b7e88b; color: var(--sl-ink); background: #101b18; padding: 26px; font-family: var(--font-body, sans-serif); }
+.sl-header { position: relative; border-bottom: 1px solid #2d4238; padding-bottom: 24px; }
+.sl-eyebrow { color: var(--sl-muted); letter-spacing: .14em; font-size: 10px; font-weight: 700; }
+.sl-header h2 { color: #f0f3e7; border: 0; font-size: 34px; margin: 12px 0 5px; letter-spacing: -.025em; }
+.sl-header h2 span { color: var(--sl-accent); font-weight: 400; }
+.sl-header p { color: var(--sl-muted); margin: 0 0 14px; }
+.sl-badge { display: inline-block; border: 1px solid #647064; border-radius: 20px; padding: 5px 10px; font-size: 12px; color: #d3d9ca; }
+.sl-badge-live { border-color: #47663d; background: #1b3021; color: #c9efa9; }
+.sl-badge-live::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #b7e88b; }
+.sl-facts { margin: 14px 0 20px; }
+.sl-facts > div { display: grid; grid-template-columns: minmax(140px, .9fr) minmax(0, 1.2fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid #22382e; }
+.sl-facts dt { color: var(--sl-muted); font-weight: 400; }
+.sl-facts dd { margin: 0; overflow-wrap: anywhere; color: var(--sl-ink); }
+.sl-channel { padding: 15px; border: 1px solid #38513e; border-radius: 8px; background: #15241d; }
+.sl-channel h3 { margin: 0 0 9px; color: #dfebcd; border: 0; font-size: 14px; }
+.sl-channel code { color: #d2e8b3; font-size: 12px; background: transparent; overflow-wrap: anywhere; }
+.sl-channel p, .sl-footnote { color: var(--sl-muted); font-size: 12px; line-height: 1.55; }
+.sl-channel p { margin: 9px 0 0; }
+.sl-options { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--sl-muted); margin: 15px 0; }
+.sl-options strong { color: #d5dfcc; font-weight: 500; }
+.sl-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+.sl-buttons button { flex: 1 1 160px; min-height: 37px; border: 1px solid #536c42; background: #c4e7a5; color: #142015; font-size: 12px; box-shadow: none; }
+.sl-buttons button:hover, .sl-buttons button:focus-visible { background: #dbf4c3; border-color: #e0f9cb; outline: 2px solid #88af67; outline-offset: 2px; }
+.sl-buttons button.sl-secondary { flex-basis: 100%; background: transparent; color: #d2e0c3; border-color: #354d3d; }
+.sl-footnote { margin: 16px 0 0; }
+.sl-error { color: #ffd1b6; background: #38281f; border-left: 3px solid #d99066; padding: 10px; overflow-wrap: anywhere; }
+.sl-pending { font-size: 12px; color: #ecd6a7; overflow-wrap: anywhere; }
+.satoshi-live-approval pre { max-height: 45vh; overflow: auto; padding: 12px; background: #151a16; color: #e4efdf; border: 1px solid #4b5847; white-space: pre; font-size: 12px; }
+.satoshi-live-approval .sl-muted { font-size: 12px; opacity: .8; }
+.satoshi-live-approval .sl-digest { overflow-wrap: anywhere; font-family: monospace; font-size: 11px; opacity: .75; }

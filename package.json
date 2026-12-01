@@ -1,0 +1,12 @@
+{
+  "name": "satoshi-live",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Foundry VTT 13 observation and GM-approved development bridge",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "python3 scripts/build.py",
+    "check": "node --check module/satoshi-live/scripts/live.mjs && node --check module/satoshi-live/scripts/bridge.mjs && node --check module/satoshi-live/scripts/transport.mjs && node --check module/satoshi-live/scripts/protocol.mjs && node --check module/satoshi-live/scripts/state.mjs"
+  }
+}
