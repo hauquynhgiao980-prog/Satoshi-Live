@@ -1,6 +1,6 @@
 # Мастерская Сатоши — рабочий справочник
 
-**Редакция 1.0.22 · 2026-12-02**  
+**Редакция 1.0.23 · 2026-12-02**  
 **Назначение:** единая живая документация разработки, эксплуатации и выпуска модулей Foundry VTT.  
 **Каноническая копия:** репозиторий [Satoshi-Live](https://github.com/hauquynhgiao980-prog/Satoshi-Live), файл `docs/WORKSHOP.md`, ветка `main`.  
 **Зеркало на VDS:** `Data/satoshi-docs/WORKSHOP.md`.
@@ -318,6 +318,20 @@ non_diegetic_music: N/A
 
 В дневном coordinates.json: length=90, fps=24, next_length=107; 3,75 с только если length равен фактическому числу кадров; verified_runtime=false. Архивный workflow имеет аудиодекодер и подключённый audio вход CreateVideo, хотя промт задаёт overall_soundscape и non_diegetic_music = N/A. При подготовке игрового видео проверить дорожки и убрать ненужный звук согласно §7.2; не предполагать, что N/A гарантирует отсутствие audio stream. Для ночного костра отдельного workflow в приложениях нет; не выдавать дневной JSON за проверенный запуск 1440×1440. Фактические опубликованные ролики остаются как в §8.1 (день 107, ночь 56 кадров, лиса 121/90/123 при 24 FPS). Перед новыми генерациями сверить входы, размеры, допустимую длину, FPS, цвет, статичность окружения и бесшовность. Ни один рабочий фон, видеоролик, эффект или установленная сцена этой записью не изменяется.
 
+#### 8.0.7. MiniMax H3 — ночные феи (новый эксперимент)
+
+По запросу владельца подготовлен one-shot появления и исчезновения летящих миниатюрных фей. Вход: `campfire_unlit_night_1440x1440.png` из `SATOSHI_CAMPFIRE_NIGHT_1440(1).zip`. Использован ранее сохранённый кроп ночного лагеря с погасшим костром, не пустой фон. Файл извлечён без преобразований под именем `fairies_night_1440x1440.png`, 3 185 239 байт, SHA-256 `05b97a800a4bfcce6becfb099771ea99aa69b0bafcfaeb85d9a0eac009b3073a`. Размер проверен декодированием: 1440×1440 RGB; x=472, y=288, right=1912, bottom=1728; feather=180 для будущего размещения. Оба опорных кадра одинаковы. Предложенные творческие параметры: три миниатюрные взрослые феи, серебристо-голубое свечение, изогнутые траектории, полное исчезновение в последней четверти. Камера и окружение неподвижны. Настройки для первого теста: 24 FPS, length=175 (номинально около 7,3 с при 175 фактических кадрах); допустимость длины и 1440×1440 проверять в реальном узле MiniMax H3. Это новый промт, не извлечённый из исходного архива. Результат генерации ещё не получен; не включать в рабочий модуль до QA. [Текст для копирования](recipes/three-paths-clearing/fairies_minimax_prompt.txt).
+
+```text
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced. At the last second of the target video, <Picture 2> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] A photorealistic dark medieval forest clearing at night, seen exactly vertically from above at 90 degrees. <Picture 1> and <Picture 2> are identical images of the quiet campsite without fairies. Three tiny adult female woodland fairies with delicate translucent insect-like wings gradually emerge from the dark foliage at different points near the edge of the clearing. Each fairy is a distinct miniature human figure in a flowing pale dress, with clearly visible wings and a subtle cool silver-blue glow. They fly gracefully over the open grass in gentle curved paths around the existing stone fire ring, occasionally crossing paths at different heights, with quick delicate wingbeats and softly trailing garments. Their movement is light, natural and continuous, never walking on the ground. Keep their size small relative to the logs and fire ring. A few faint magical sparkles follow the fairies briefly and fade away. During the final quarter of the shot, the three fairies gradually fly back into the shadowed foliage and disappear completely. The last image matches the first image, with no remaining fairies, particles or glow. Preserve the existing dark blue nighttime exposure, all grass, trees, roots, stones, logs, bedrolls and campsite objects exactly. No new campfire, no changes to the terrain, no large light flashes. Perfectly locked orthographic overhead camera, no pan, tilt, zoom, rotation, parallax, reframing, morphing or cuts. One continuous shot.
+
+overall_soundscape: N/A
+
+non_diegetic_music: N/A
+```
+
 ### 8.1. Звук и события
 
 Костёр: радиус 780 px = 19,5 ft при 200 px / 5 ft. Фоновые звуки покрывают карту: hypot(2544,1904) px = 79,44 ft. Радиус Foundry указывается в единицах сцены, пересчитывается как radiusPx × distance / grid.size. Фоновая петля без стен, костёр локализован, громкость и включение сохраняются. Менять только управляемые AmbientSound с флагом модуля; уникальные пользовательские источники не трогать. Данные прежней сцены содержали старые 39 и 158,88 ft. После успешной миграции Foundry вернул 19,5 ft для campfire и 79,44 ft для forest, crickets, rain и morning.
@@ -592,3 +606,4 @@ non_diegetic_music: N/A
 | 1.0.20 | 2026-12-02 | Созданы и проверены пять новых прегенов с портретами и токенами V3, в том числе нативный Артефактор EFotA; исправлены подбор и аудит его заклинаний. Основной набор расширен до 15 героев, первые десять сохранены без изменений. |
 | 1.0.21 | 2026-12-02 | Сохранены дословные промты владельца для Midjourney (пустая поляна / основа Edit центра), три исходных промта MiniMax, точные координаты четырёх кропов, полный ComfyUI workflow и паспорт SHA-256 трёх архивов и их содержимого. Семь текстовых оригиналов сверены побайтно. Различены архивные цели генерации и фактические рабочие видео; игровые файлы не менялись. |
 | 1.0.22 | 2026-12-02 | Созданы и проверены пять новых прегенов с портретами и вручную собранными токенами V4; основной набор расширен до 20 героев, первые пятнадцать сохранены без изменений. Зафиксирован нюанс идентификатора наследия Мириэль для игрового QA. |
+| 1.0.23 | 2026-12-02 | Сохранён новый эксперимент MiniMax H3: ночные феи, проверенный архивный кроп 1440×1440 без изменения пикселей, промт и предложенные параметры первого теста. Генерация и runtime ещё не проверены; рабочая карта не изменена. |
