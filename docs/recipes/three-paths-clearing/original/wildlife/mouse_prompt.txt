@@ -1,0 +1,7 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced. At the last second of the target video, <Picture 2> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] A small fragment of a photorealistic medieval forest battlemap, viewed exactly vertically from above. <Picture 1> and <Picture 2> are identical empty forest-edge images. Open grass on the left, dense ferns, roots and undergrowth on the right. One tiny brown field mouse emerges from the right-hand ferns, makes a few quick short dashes across the nearby grass parallel to the forest edge, pauses briefly to sniff, then scurries back into the right-hand undergrowth and becomes entirely hidden. The mouse is very small, a subtle natural detail, not a rat or a giant creature. Natural quick movement and a tiny soft contact shadow. It remains near the ferns, never crosses the whole clearing, never reaches the image border. The final image contains no visible animal, exactly like the first image. All vegetation, stones, branches and ground textures remain fixed. Perfectly locked orthographic overhead camera, no pan, zoom, rotation, reframing, morphing or new objects. One continuous shot, no cuts.
+
+overall_soundscape: N/A
+
+non_diegetic_music: N/A

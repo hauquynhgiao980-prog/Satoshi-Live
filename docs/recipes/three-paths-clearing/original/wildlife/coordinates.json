@@ -1,0 +1,30 @@
+{
+  "source": "campfire_lit.png",
+  "map_size": [
+    2544,
+    1904
+  ],
+  "scale": 1,
+  "fps": 24,
+  "target_duration_seconds": 10,
+  "target_output_frames": 240,
+  "notes": "Both start and end frames use the same unoccupied crop. One-shot events. No resizing. Check actual video length after generation.",
+  "crops": [
+    {
+      "id": "fox_left",
+      "file": "fox_left_768x640.png",
+      "x": 0,
+      "y": 448,
+      "width": 768,
+      "height": 640
+    },
+    {
+      "id": "mouse_right",
+      "file": "mouse_right_640x512.png",
+      "x": 1760,
+      "y": 832,
+      "width": 640,
+      "height": 512
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Мастерская Сатоши — рабочий справочник
 
-**Редакция 1.0.20 · 2026-12-02**  
+**Редакция 1.0.21 · 2026-12-02**  
 **Назначение:** единая живая документация разработки, эксплуатации и выпуска модулей Foundry VTT.  
 **Каноническая копия:** репозиторий [Satoshi-Live](https://github.com/hauquynhgiao980-prog/Satoshi-Live), файл `docs/WORKSHOP.md`, ветка `main`.  
 **Зеркало на VDS:** `Data/satoshi-docs/WORKSHOP.md`.
@@ -215,11 +215,108 @@ ID модуля satoshi-clearing. Одна игровая локация, шес
 | Костёр ночь | crop x=472, y=288, 1440×1440; feather 180 |
 | Лиса | crop x=0, y=448, 768×640; feather 72 |
 | Мотылёк | anchor (1470,1070) |
-| Мышь — эксперимент | crop x=1872, y=1008, 256×256; не включён в рабочий модуль |
+| Мышь — прежний эксперимент | crop x=1872, y=1008, 256×256; не включён в рабочий модуль |
+| Мышь — сохранённый рецепт | crop x=1760, y=832, 640×512; входной PNG, генерация не подтверждена (§8.0) |
 
 200 px — выбранный владельцем масштаб для поляны и её экземпляров; это рабочий стандарт для новых карт мастерской, пока их собственный паспорт не требует согласованного другого размера. Никогда не распространять калибровку на посторонние сцены.
 
 Сетка задаётся через штатный scene.update с grid.type=1, grid.size=200, grid.distance=5, grid.units="ft", grid.style="solidLines", grid.thickness=1, grid.alpha=0.2. Сохранить цвет пользователя и координаты фона. При миграции фильтровать только принадлежащие модулю сцены (managed flag и правильные размеры), сохранять пользовательские настройки и не менять чужие карты.
+
+### 8.0. Исходные промты Midjourney, MiniMax H3 и координаты crop
+
+Зафиксировано 2026-12-02 по тексту владельца и трём предоставленным ZIP. Это воспроизводимые исходники генерации, а не новые параметры рабочей версии модуля. Архивный `map_id=three-paths-clearing` соответствует локации Three Trails Clearing (`satoshi-clearing`). Все три ZIP прошли CRC; шесть PNG полностью декодированы, фактические размеры совпадают с coordinates.json. Промты перенесены дословно. Семь оригинальных текстовых файлов (три промта, три coordinates.json и полный ComfyUI-workflow) сохранены побайтно в [recipes/three-paths-clearing/original/](recipes/three-paths-clearing/original/); SHA-256 каждого сверены с вложениями. [Паспорт исходников](recipes/three-paths-clearing/source-inventory.json) фиксирует имена, размеры и SHA-256 трёх исходных ZIP, шести PNG, семи текстовых файлов и промта Midjourney. На VDS: `Data/satoshi-docs/recipes/three-paths-clearing/`. PNG и полные исходные ZIP в публичную документацию не копируются; хранить оригиналы отдельно.
+
+#### 8.0.1. Midjourney — пустая поляна и основа Edit центра
+
+Владелец передал одинаковый английский текст для пустой поляны и основы редактирования центральной области; сохранить именно его, а не восстановленную моделью версию. [Текст для копирования](recipes/three-paths-clearing/midjourney-empty-and-center-edit.txt). Промт описывает две тропы (north/south), тогда как уже реализованная карта имеет три свободных тропы. Это исходная формулировка, а не указание менять установленную геометрию. Для Edit выделять только нужную область центра, не затрагивать лесной периметр, тропы и камеру. Для добавления конкретного объекта уточнять его описание и конфликтующие отрицания по отдельному заданию владельца; базовый текст запрещает костёр, строения и ритуальные объекты, поэтому не считать его готовым промтом их добавления.
+
+```text
+Dark fantasy medieval forest clearing battlemap, true orthographic overhead view, camera looking straight down at 90 degrees. Large circular open grassy clearing surrounded on all sides by dense ancient forest. Massive centuries-old oak trees, twisted trunks, exposed roots, dense overlapping tree canopies, ferns, moss-covered boulders, scattered mushrooms and fallen branches along the perimeter. Two narrow natural forest trails entering the clearing from the north and south. Spacious empty central area with short grass, subtle patches of exposed earth and natural ground textures, suitable for tactical combat. Late afternoon, soft diffused natural daylight, muted emerald greens, earthy browns, realistic botanical detail, atmospheric dark fantasy, photographic realism, highly detailed environmental textures, professional tabletop RPG battlemap. No characters, no structures, no campfire, no ritual objects, no grid, no text, no perspective distortion
+```
+
+#### 8.0.2. Кропинг без ресайза
+
+Холст 2544 × 1904; координаты пикселей от верхнего левого угла; scale=1, rotation=0. Границы справа и снизу исключающие: right=x+width, bottom=y+height. При вырезании из полноразмерного PNG использовать эти точные границы, не центрировать и не масштабировать кроп. При размещении Foundry использовать те же x/y/width/height. Feather — существующие настройки смешения из паспорта, а не данные новых архивов.
+
+| Кроп | x | y | Размер (px) | right, bottom | Feather (px) | Вход |
+| --- | ---: | ---: | --- | --- | ---: | --- |
+| Костёр, день | 936 | 752 | 512 × 512 | 1448, 1264 | 60 | Два PNG: lit / unlit |
+| Костёр, ночь | 472 | 288 | 1440 × 1440 | 1912, 1728 | 180 | Два PNG: lit / unlit |
+| Лиса, левая опушка | 0 | 448 | 768 × 640 | 768, 1088 | 72 | Один пустой PNG |
+| Мышь, правая опушка | 1760 | 832 | 640 × 512 | 2400, 1344 | не задан | Один пустой PNG; эксперимент |
+
+- Дневной костёр: `SATOSHI_CAMPFIRE_LOOP(1).zip`, `campfire_lit_512x512.png`, `campfire_unlit_512x512.png`; оба реально 512×512 RGB. [Исходные координаты](recipes/three-paths-clearing/original/campfire-day/coordinates.json). `source_sha256.lit/unlit` в JSON относится к указанным там источникам; полноразмерные исходники здесь не приложены, их хеши не считать проверенными. Фактические хеши самих кропов находятся в source-inventory.json.
+- Ночной костёр: `SATOSHI_CAMPFIRE_NIGHT_1440(1).zip`, `campfire_lit_night_1440x1440.png`, `campfire_unlit_night_1440x1440.png`; оба реально 1440×1440 RGB. [Исходные координаты](recipes/three-paths-clearing/original/campfire-night/coordinates.json). 2 073 600 пикселей при указанном бюджете 2 088 960 (запас 15 360). Архив утверждает pixel-exact crop, no resize, no added illumination; соответствие каждого пикселя полноразмерному источнику в этой проверке не устанавливалось. В архиве прямо отмечено, что принятие разрешения MiniMax и runtime не проверены. Отдельный ночной промт и workflow в этом ZIP отсутствуют.
+- Живность: `SATOSHI_WILDLIFE_CROPS(1).zip`, `fox_left_768x640.png` и `mouse_right_640x512.png`, реально 768×640 и 640×512 RGB. [Исходные координаты](recipes/three-paths-clearing/original/wildlife/coordinates.json). Указанный источник `campfire_lit.png`. Первый и последний кадры — один и тот же пустой кроп; one-shot events, без ресайза; целевые 10 секунд, 24 FPS, 240 кадров — проектное пожелание, а не подтверждённая длина генератора. Проверять фактическое число кадров ffprobe и допустимую длину узла. Кроп мыши 640×512 — новый сохранённый рецепт, отдельно от прежнего неудачного 256×256 (x=1872, y=1008); не включать в рабочую карту без успешной генерации и QA. В уже работающем модуле лиса разбита на enter/idle/exit (§8.1), одношотовый промт ниже — исходный вариант эксперимента.
+
+#### 8.0.3. MiniMax H3 — дневной костёр (loop)
+
+[Оригинальный campfire_prompt.txt](recipes/three-paths-clearing/original/campfire-day/campfire_prompt.txt). Для петли оба LoadImage используют `campfire_lit_512x512.png`; unlit-кроп сохранён как отдельное исходное состояние, не последний кадр этой петли. Движутся только пламя и угли, остальное статично. Английский текст дословно:
+
+```text
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced. At the final frame of the target video, <Picture 2> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] A realistic medieval fantasy tabletop battlemap fragment seen vertically from directly above, exactly as shown in <Picture 1>: a burning campfire within a rough circular stone fire pit, surrounded by grass and stationary camping equipment. <Picture 1> and <Picture 2> are the same image. The video is a short continuous loop, beginning and ending with the original flame appearance.
+
+The golden orange flames flicker continuously and naturally above the stacked firewood, curling, splitting and merging. Red embers pulse gently between the logs. The fire keeps a consistent average size and brightness, confined to the existing fire pit. In the final frames the flame shape smoothly returns toward its original appearance, without stopping the motion.
+
+Only the flames and embers move. All stones, logs, grass, shadows, camping equipment and surrounding ground remain completely still and retain the original textures, lighting and geometry. No smoke, no flying sparks outside the fire pit, no new objects, no changing illumination outside the fire pit. The camera is perfectly locked directly overhead, with no zoom, pan, tilt, rotation, parallax or reframing.
+
+overall_soundscape: N/A
+
+non_diegetic_music: N/A
+```
+
+#### 8.0.4. MiniMax H3 — лиса (исходный одношотовый сценарий)
+
+[Оригинальный fox_prompt.txt](recipes/three-paths-clearing/original/wildlife/fox_prompt.txt). Первый и последний кадры — `fox_left_768x640.png`, пустая опушка; выход слева, остановка, сидение, возвращение в укрытие.
+
+```text
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced. At the last second of the target video, <Picture 2> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] A small fragment of a photorealistic medieval forest battlemap, seen exactly vertically from above. <Picture 1> and <Picture 2> are identical empty forest-edge images. Dense foliage, a large rooted tree and ferns on the left, open grass on the right. A single naturally proportioned adult red fox, small compared with the tree, emerges from beneath the foliage on the left into the grass just beside the tree roots. The fox takes a few cautious steps to the right, stops near the forest edge, sits down facing the right side of the image, and watches the clearing quietly for about half of the shot. During the long pause only its ears, head and tail move subtly. In the final quarter of the shot it stands, turns back toward the left and walks behind the same roots and foliage until completely hidden. The final image contains no visible animal, exactly like the first image. The fox never crosses the open clearing or reaches the image border. Realistic overhead anatomy, natural gait and scale, soft contact shadow matching the existing lighting. Every tree, branch, root, rock, fern and patch of grass stays fixed. Perfectly locked orthographic camera, no pan, tilt, zoom, rotation, parallax, reframing, morphing or new objects. One continuous shot, no cuts.
+
+overall_soundscape: N/A
+
+non_diegetic_music: N/A
+```
+
+#### 8.0.5. MiniMax H3 — мышь (эксперимент)
+
+[Оригинальный mouse_prompt.txt](recipes/three-paths-clearing/original/wildlife/mouse_prompt.txt). Первый и последний кадры — `mouse_right_640x512.png`, пустая опушка; выход из правых папоротников, короткие перебежки, возвращение. Не считать готовой анимацией.
+
+```text
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced. At the last second of the target video, <Picture 2> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] A small fragment of a photorealistic medieval forest battlemap, viewed exactly vertically from above. <Picture 1> and <Picture 2> are identical empty forest-edge images. Open grass on the left, dense ferns, roots and undergrowth on the right. One tiny brown field mouse emerges from the right-hand ferns, makes a few quick short dashes across the nearby grass parallel to the forest edge, pauses briefly to sniff, then scurries back into the right-hand undergrowth and becomes entirely hidden. The mouse is very small, a subtle natural detail, not a rat or a giant creature. Natural quick movement and a tiny soft contact shadow. It remains near the ferns, never crosses the whole clearing, never reaches the image border. The final image contains no visible animal, exactly like the first image. All vegetation, stones, branches and ground textures remain fixed. Perfectly locked orthographic overhead camera, no pan, zoom, rotation, reframing, morphing or new objects. One continuous shot, no cuts.
+
+overall_soundscape: N/A
+
+non_diegetic_music: N/A
+```
+
+#### 8.0.6. Оригинальный ComfyUI workflow костра
+
+[campfire_workflow_90.json](recipes/three-paths-clearing/original/campfire-day/campfire_workflow_90.json) — исходный импортируемый JSON из архива, 18 607 байт, SHA-256 `9b1e1e3441a497c8b1d3e307c44179304af964c237f4844df5d95aa9ffe01350`, 17 nodes / 20 links, workflow version 0.4, frontendVersion 1.59.10. Никаких изменений узлов или промта при сохранении не сделано. Проверено, что промт внутри MiniMaxH3ImageToVideo совпадает с campfire_prompt.txt без конечного перевода строки. Workflow не запускался в этой проверке.
+
+| Узел / параметр | Значение из JSON |
+| --- | --- |
+| LoadImage × 2 | `campfire_lit_512x512.png` → first_frame и last_frame |
+| UNETLoader | `minimax_h3_fl2va_pruned_int8_convrot.safetensors`, weight_dtype=default |
+| LoraLoaderModelOnly | `minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors`, strength_model=1 |
+| CLIPLoader | `qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors`, type=minimax, device=default |
+| Video VAE | `minimax_h3_video_vae_fp16.safetensors` |
+| Audio VAE | `minimax_h3_audio_vae_fp32.safetensors` |
+| MiniMaxH3ImageToVideo | width=512, height=512, length=90; исходный промт выше |
+| RandomNoise | noise_seed=993827650829142, control_after_generate=randomize |
+| KSamplerSelect | res_multistep |
+| BasicScheduler | scheduler=simple, steps=8, denoise=1 |
+| Сэмплирование | BasicGuider → SamplerCustomAdvanced; noise, guider, sampler, sigmas, latent_image |
+| Декодирование | VAEDecode + VAEDecodeAudio из выхода SamplerCustomAdvanced |
+| CreateVideo | fps=24, bit_depth=auto, color_space=sRGB, chroma_subsampling=auto, codec=none; подключены images и audio |
+| SaveVideo | filename_prefix=`video/satoshi/three_paths/campfire_loop`, format/codec=auto |
+
+В дневном coordinates.json: length=90, fps=24, next_length=107; 3,75 с только если length равен фактическому числу кадров; verified_runtime=false. Архивный workflow имеет аудиодекодер и подключённый audio вход CreateVideo, хотя промт задаёт overall_soundscape и non_diegetic_music = N/A. При подготовке игрового видео проверить дорожки и убрать ненужный звук согласно §7.2; не предполагать, что N/A гарантирует отсутствие audio stream. Для ночного костра отдельного workflow в приложениях нет; не выдавать дневной JSON за проверенный запуск 1440×1440. Фактические опубликованные ролики остаются как в §8.1 (день 107, ночь 56 кадров, лиса 121/90/123 при 24 FPS). Перед новыми генерациями сверить входы, размеры, допустимую длину, FPS, цвет, статичность окружения и бесшовность. Ни один рабочий фон, видеоролик, эффект или установленная сцена этой записью не изменяется.
 
 ### 8.1. Звук и события
 
@@ -469,3 +566,4 @@ ID модуля satoshi-clearing. Одна игровая локация, шес
 | 1.0.18 | 2026-12-02 | Publisher 0.1.1 установлен и проверен. Оба одобренных ZIP опубликованы, GitHub digest подтверждён, публичные ZIP скачаны и распакованы. Stable manifest обоих модулей обновлены коммитом 2a0b3b6eea10432e0479211ee0352399d2af40f0 и проверены через raw URL. Установка и игровой QA остаются. |
 | 1.0.19 | 2026-12-02 | Подтверждена установка и активность опубликованных версий Clearing 0.3.1 / FX 0.2.1. Владелец сообщил об общей работоспособности. Зафиксирована контрольная версия для новых корректировок; сцену, модули и службу не меняли. |
 | 1.0.20 | 2026-12-02 | Созданы и проверены пять новых прегенов с портретами и токенами V3, в том числе нативный Артефактор EFotA; исправлены подбор и аудит его заклинаний. Основной набор расширен до 15 героев, первые десять сохранены без изменений. |
+| 1.0.21 | 2026-12-02 | Сохранены дословные промты владельца для Midjourney (пустая поляна / основа Edit центра), три исходных промта MiniMax, точные координаты четырёх кропов, полный ComfyUI workflow и паспорт SHA-256 трёх архивов и их содержимого. Семь текстовых оригиналов сверены побайтно. Различены архивные цели генерации и фактические рабочие видео; игровые файлы не менялись. |

@@ -1,0 +1,27 @@
+{
+  "map_id": "three-paths-clearing",
+  "source_dimensions": [
+    2544,
+    1904
+  ],
+  "crop": {
+    "x": 472,
+    "y": 288,
+    "width": 1440,
+    "height": 1440,
+    "right_exclusive": 1912,
+    "bottom_exclusive": 1728,
+    "scale": 1
+  },
+  "coordinate_origin": "top-left",
+  "foundry_tile": {
+    "x": 472,
+    "y": 288,
+    "width": 1440,
+    "height": 1440,
+    "rotation": 0
+  },
+  "pixel_budget": 2088960,
+  "crop_pixels": 2073600,
+  "notes": "Pixel-exact crop. No resize, no added illumination. MiniMax runtime and resolution acceptance not tested."
+}

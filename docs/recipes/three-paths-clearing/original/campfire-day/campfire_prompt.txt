@@ -1,0 +1,11 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced. At the final frame of the target video, <Picture 2> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] A realistic medieval fantasy tabletop battlemap fragment seen vertically from directly above, exactly as shown in <Picture 1>: a burning campfire within a rough circular stone fire pit, surrounded by grass and stationary camping equipment. <Picture 1> and <Picture 2> are the same image. The video is a short continuous loop, beginning and ending with the original flame appearance.
+
+The golden orange flames flicker continuously and naturally above the stacked firewood, curling, splitting and merging. Red embers pulse gently between the logs. The fire keeps a consistent average size and brightness, confined to the existing fire pit. In the final frames the flame shape smoothly returns toward its original appearance, without stopping the motion.
+
+Only the flames and embers move. All stones, logs, grass, shadows, camping equipment and surrounding ground remain completely still and retain the original textures, lighting and geometry. No smoke, no flying sparks outside the fire pit, no new objects, no changing illumination outside the fire pit. The camera is perfectly locked directly overhead, with no zoom, pan, tilt, rotation, parallax or reframing.
+
+overall_soundscape: N/A
+
+non_diegetic_music: N/A

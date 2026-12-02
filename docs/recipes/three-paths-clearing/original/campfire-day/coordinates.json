@@ -1,0 +1,33 @@
+{
+  "map_id": "three-paths-clearing",
+  "map_width": 2544,
+  "map_height": 1904,
+  "crop": {
+    "x": 936,
+    "y": 752,
+    "width": 512,
+    "height": 512,
+    "right_exclusive": 1448,
+    "bottom_exclusive": 1264,
+    "scale": 1
+  },
+  "coordinate_origin": "top-left",
+  "foundry_tile": {
+    "x": 936,
+    "y": 752,
+    "width": 512,
+    "height": 512,
+    "rotation": 0
+  },
+  "generation": {
+    "length": 90,
+    "fps": 24,
+    "next_length": 107,
+    "duration_if_length_is_frame_count_seconds": 3.75,
+    "verified_runtime": false
+  },
+  "source_sha256": {
+    "lit": "0d6bd89a0df9a54fd71539fb03fc25e4efdf3a741e00f2de22bdd5b56ddbf200",
+    "unlit": "af9f62073a1d90f22523babaa45e22b4b92d3365f1c2a6fc493562bbcd374e67"
+  }
+}

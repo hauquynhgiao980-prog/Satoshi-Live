@@ -1,0 +1,7 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced. At the last second of the target video, <Picture 2> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] A small fragment of a photorealistic medieval forest battlemap, seen exactly vertically from above. <Picture 1> and <Picture 2> are identical empty forest-edge images. Dense foliage, a large rooted tree and ferns on the left, open grass on the right. A single naturally proportioned adult red fox, small compared with the tree, emerges from beneath the foliage on the left into the grass just beside the tree roots. The fox takes a few cautious steps to the right, stops near the forest edge, sits down facing the right side of the image, and watches the clearing quietly for about half of the shot. During the long pause only its ears, head and tail move subtly. In the final quarter of the shot it stands, turns back toward the left and walks behind the same roots and foliage until completely hidden. The final image contains no visible animal, exactly like the first image. The fox never crosses the open clearing or reaches the image border. Realistic overhead anatomy, natural gait and scale, soft contact shadow matching the existing lighting. Every tree, branch, root, rock, fern and patch of grass stays fixed. Perfectly locked orthographic camera, no pan, tilt, zoom, rotation, parallax, reframing, morphing or new objects. One continuous shot, no cuts.
+
+overall_soundscape: N/A
+
+non_diegetic_music: N/A

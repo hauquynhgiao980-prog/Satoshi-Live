@@ -1,0 +1,136 @@
+{
+  "schema": "clearing-generation-sources/1",
+  "recorded": "2026-12-02",
+  "mapId": "three-paths-clearing",
+  "moduleId": "satoshi-clearing",
+  "resolution": [
+    2544,
+    1904
+  ],
+  "sources": [
+    {
+      "path": "original/wildlife/coordinates.json",
+      "bytes": 625,
+      "sha256": "0e4c79b9f050a494cd63a39c43b6f409d18102f97cb4929a766cbb9d0d58c47a",
+      "terminalNewline": false
+    },
+    {
+      "path": "original/wildlife/fox_prompt.txt",
+      "bytes": 1557,
+      "sha256": "606fe27e72a84af429275b1ee4094c15acdac8f8bd037913f124916470c28fe6",
+      "terminalNewline": false
+    },
+    {
+      "path": "original/wildlife/mouse_prompt.txt",
+      "bytes": 1294,
+      "sha256": "191ebcd7bbfc71d4fd7d4b536f20a8283baad028422340433f2651c4be51038f",
+      "terminalNewline": false
+    },
+    {
+      "path": "original/campfire-night/coordinates.json",
+      "bytes": 563,
+      "sha256": "41eb1718a6e6d95d1a0bd4b32b2d886a4eb117f36f7b2ae65fc667bfab94f24e",
+      "terminalNewline": false
+    },
+    {
+      "path": "original/campfire-day/campfire_prompt.txt",
+      "bytes": 1456,
+      "sha256": "e618ed9c74e16d09307894c2be3d7540a789df0e81afe379ffd69f12a472deee",
+      "terminalNewline": true
+    },
+    {
+      "path": "original/campfire-day/campfire_workflow_90.json",
+      "bytes": 18607,
+      "sha256": "9b1e1e3441a497c8b1d3e307c44179304af964c237f4844df5d95aa9ffe01350",
+      "terminalNewline": true
+    },
+    {
+      "path": "original/campfire-day/coordinates.json",
+      "bytes": 731,
+      "sha256": "d19fc877497c3e73902e68880faf276739824934dc69caa3406dc83ff539708b",
+      "terminalNewline": true
+    }
+  ],
+  "midjourney": {
+    "path": "midjourney-empty-and-center-edit.txt",
+    "bytes": 960,
+    "sha256": "294d47de07ff48b0113541664cfbdfa9a73b2ee57fcd9f01cccfde55bdab6bd3",
+    "terminalNewline": false,
+    "source": "user message 2026-12-02; identical text supplied for empty map and center Edit basis"
+  },
+  "archives": [
+    {
+      "name": "SATOSHI_WILDLIFE_CROPS(1).zip",
+      "bytes": 1557647,
+      "sha256": "fc3d0433a6cb8ecd2cef84649dd7f8b102f6fa9717575b45a3baaefba43563c9",
+      "images": [
+        {
+          "name": "fox_left_768x640.png",
+          "width": 768,
+          "height": 640,
+          "mode": "RGB",
+          "sha256": "9411210218be0eacc1ca6bf2a879f9fe1d8ac23f33868b72fb508089f85c4f54"
+        },
+        {
+          "name": "mouse_right_640x512.png",
+          "width": 640,
+          "height": 512,
+          "mode": "RGB",
+          "sha256": "703067e79b898f9021fe4f533b147890a383b35f1a46be827ff546f8aa41234c"
+        }
+      ]
+    },
+    {
+      "name": "SATOSHI_CAMPFIRE_NIGHT_1440(1).zip",
+      "bytes": 6369111,
+      "sha256": "480b1045ea68e61cdaa5025b16dd3f02948344a8ed40e5fd6f8c5c3572df1167",
+      "images": [
+        {
+          "name": "campfire_lit_night_1440x1440.png",
+          "width": 1440,
+          "height": 1440,
+          "mode": "RGB",
+          "sha256": "c7ec29f7a5baaa8b449d1c493231788529209beb935a9533a92ac71d68399771"
+        },
+        {
+          "name": "campfire_unlit_night_1440x1440.png",
+          "width": 1440,
+          "height": 1440,
+          "mode": "RGB",
+          "sha256": "05b97a800a4bfcce6becfb099771ea99aa69b0bafcfaeb85d9a0eac009b3073a"
+        }
+      ]
+    },
+    {
+      "name": "SATOSHI_CAMPFIRE_LOOP(1).zip",
+      "bytes": 957757,
+      "sha256": "7b062d7e4c7b89807bd7de6258e2a10473a3488c3e3d489d5dc0b681aee60103",
+      "images": [
+        {
+          "name": "campfire_lit_512x512.png",
+          "width": 512,
+          "height": 512,
+          "mode": "RGB",
+          "sha256": "11f57a769b30c44db3ee657346039ce537cd7c22ae7f0049f9772533b36f1471"
+        },
+        {
+          "name": "campfire_unlit_512x512.png",
+          "width": 512,
+          "height": 512,
+          "mode": "RGB",
+          "sha256": "6084fa1e2e5c0a5f9bd9035515e4f8971f31815707c1046b0b4b091a8f55bda7"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "archivesCRC": "passed",
+    "imagesDecoded": true,
+    "sourceTextsSHA256": "all seven matched",
+    "workflowNodes": 17,
+    "workflowLinks": 20,
+    "workflowPromptMatchesTxtAfterTrailingNewline": true,
+    "workflowExecuted": false,
+    "mediaCopiedToDocs": false
+  }
+}
