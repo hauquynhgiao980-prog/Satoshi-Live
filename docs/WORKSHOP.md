@@ -1,6 +1,6 @@
 # Мастерская Сатоши — рабочий справочник
 
-**Редакция 1.0.23 · 2026-12-02**  
+**Редакция 1.0.24 · 2026-12-02**  
 **Назначение:** единая живая документация разработки, эксплуатации и выпуска модулей Foundry VTT.  
 **Каноническая копия:** репозиторий [Satoshi-Live](https://github.com/hauquynhgiao980-prog/Satoshi-Live), файл `docs/WORKSHOP.md`, ветка `main`.  
 **Зеркало на VDS:** `Data/satoshi-docs/WORKSHOP.md`.
@@ -332,6 +332,20 @@ overall_soundscape: N/A
 non_diegetic_music: N/A
 ```
 
+#### 8.0.8. MiniMax H3 — ночные феи на пустой поляне (уточнённое задание)
+
+Владелец уточнил: без костра. Предыдущий рецепт с погасшим кострищем (§8.0.7) не использовать для этого события. Источник именно оригинальный night_empty.png из Data/satoshi-hotfix-backup-20261202/pre-clean-install-0.3.1/satoshi-clearing/assets/media/, размер файла 8 104 531 байт, ожидаемый SHA-256 по паспорту 3a4ecb61c99bb17a9534188fa505768861074392f6991f60aaee014964f65d18. Холст 2544×1904, x=472, y=288, width=height=1440, right=1912, bottom=1728, feather=180. Локальная копия тактической карты 1448×1086 не соответствует оригиналу, WebP не использовать. Подготовлен Data/satoshi-assets/clearing/fairies-empty-v1/crop_empty.py: проверяет SHA исходника и IHDR, декодирует 8-битный RGB/RGBA, выбирает строки пикселей без масштабирования, сохраняет PNG и сравнивает декодированные пиксели с точным crop; не перезаписывает существующие файлы. MCP не поддерживает серверный crop или произвольное исполнение; запуск скрипта от ubuntu по SSH необходим. Результат fairies_night_empty_1440x1440.png и crop-result.json пока не созданы. First/last frame одинаковые; прежний предложенный length=175, 24 FPS, steps=8, denoise=1 остаётся тестовым. Отдельный [уточнённый промт](recipes/three-paths-clearing/fairies_empty_minimax_prompt.txt), без лагеря, кострища, палаток и изменений местности. Генерация ещё не проверена.
+
+```text
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced. At the last second of the target video, <Picture 2> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] A quiet, empty dark fantasy forest clearing at night, viewed exactly vertically from above at 90 degrees. <Picture 1> and <Picture 2> are identical images of the untouched empty clearing. Three tiny adult female woodland fairies with delicate translucent wings emerge gradually from the shadows beneath the surrounding trees. Each is a distinct miniature human figure in a flowing pale dress, with visible wings and a soft silver-blue glow. They fly gracefully over the open grass, tracing gentle curved paths and briefly circling one another, with delicate rapid wingbeats and trailing garments. A few faint magical sparkles follow them and quickly fade. Keep the fairies small relative to the surrounding trees and rocks. In the final quarter of the shot, they fly back into the shadowed forest and disappear completely. The last frame matches the first, with no remaining fairies, particles or glow. Preserve the exact existing nocturnal exposure, grass, trees, roots, rocks, paths and terrain. No campsite, no campfire, no fire ring, no tents, no new objects on the ground, no new lighting except the subtle glow of the fairies. Perfectly locked orthographic overhead camera, no pan, tilt, zoom, rotation, parallax, reframing, morphing or cuts. One continuous shot.
+
+overall_soundscape: N/A
+
+non_diegetic_music: N/A
+```
+
 ### 8.1. Звук и события
 
 Костёр: радиус 780 px = 19,5 ft при 200 px / 5 ft. Фоновые звуки покрывают карту: hypot(2544,1904) px = 79,44 ft. Радиус Foundry указывается в единицах сцены, пересчитывается как radiusPx × distance / grid.size. Фоновая петля без стен, костёр локализован, громкость и включение сохраняются. Менять только управляемые AmbientSound с флагом модуля; уникальные пользовательские источники не трогать. Данные прежней сцены содержали старые 39 и 158,88 ft. После успешной миграции Foundry вернул 19,5 ft для campfire и 79,44 ft для forest, crickets, rain и morning.
@@ -607,3 +621,4 @@ non_diegetic_music: N/A
 | 1.0.21 | 2026-12-02 | Сохранены дословные промты владельца для Midjourney (пустая поляна / основа Edit центра), три исходных промта MiniMax, точные координаты четырёх кропов, полный ComfyUI workflow и паспорт SHA-256 трёх архивов и их содержимого. Семь текстовых оригиналов сверены побайтно. Различены архивные цели генерации и фактические рабочие видео; игровые файлы не менялись. |
 | 1.0.22 | 2026-12-02 | Созданы и проверены пять новых прегенов с портретами и вручную собранными токенами V4; основной набор расширен до 20 героев, первые пятнадцать сохранены без изменений. Зафиксирован нюанс идентификатора наследия Мириэль для игрового QA. |
 | 1.0.23 | 2026-12-02 | Сохранён новый эксперимент MiniMax H3: ночные феи, проверенный архивный кроп 1440×1440 без изменения пикселей, промт и предложенные параметры первого теста. Генерация и runtime ещё не проверены; рабочая карта не изменена. |
+| 1.0.24 | 2026-12-02 | Уточнён рецепт ночных фей: пустая поляна без кострища, исходник night_empty.png, прежние координаты 1440×1440. Подготовлен точный crop-скрипт и новый промт; запуск и получение PNG ещё не подтверждены. |

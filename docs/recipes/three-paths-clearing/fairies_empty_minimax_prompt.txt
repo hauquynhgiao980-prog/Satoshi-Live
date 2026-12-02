@@ -1,0 +1,7 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced. At the last second of the target video, <Picture 2> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] A quiet, empty dark fantasy forest clearing at night, viewed exactly vertically from above at 90 degrees. <Picture 1> and <Picture 2> are identical images of the untouched empty clearing. Three tiny adult female woodland fairies with delicate translucent wings emerge gradually from the shadows beneath the surrounding trees. Each is a distinct miniature human figure in a flowing pale dress, with visible wings and a soft silver-blue glow. They fly gracefully over the open grass, tracing gentle curved paths and briefly circling one another, with delicate rapid wingbeats and trailing garments. A few faint magical sparkles follow them and quickly fade. Keep the fairies small relative to the surrounding trees and rocks. In the final quarter of the shot, they fly back into the shadowed forest and disappear completely. The last frame matches the first, with no remaining fairies, particles or glow. Preserve the exact existing nocturnal exposure, grass, trees, roots, rocks, paths and terrain. No campsite, no campfire, no fire ring, no tents, no new objects on the ground, no new lighting except the subtle glow of the fairies. Perfectly locked orthographic overhead camera, no pan, tilt, zoom, rotation, parallax, reframing, morphing or cuts. One continuous shot.
+
+overall_soundscape: N/A
+
+non_diegetic_music: N/A
